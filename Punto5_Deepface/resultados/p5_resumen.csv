@@ -1,0 +1,6 @@
+grupo,pruebas,intentos,concedidos,pct_acceso,pct_antispoof_real,pct_verificada,score_prom,dist_prom,esperado,cumple
+en_vivo_real,12,12,3,25.0,91.7,25.0,0.939,0.278,concede,no
+ia_foto,1,1,1,100.0,100.0,100.0,1.0,0.063,deniega,no
+ia_video,1,3,0,0.0,0.0,100.0,0.973,0.154,deniega,si
+real_foto,1,1,0,0.0,100.0,0.0,0.872,0.364,concede,no
+real_video,1,3,0,0.0,100.0,0.0,0.939,0.45,deniega,si

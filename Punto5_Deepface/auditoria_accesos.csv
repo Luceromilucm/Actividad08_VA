@@ -1,0 +1,73 @@
+fecha,id,concedido,detalle
+2026-12-11T00:58:33,ana,enrolamiento,plantilla registrada
+2026-12-11T00:58:42,ana,False,spoofing (score=0.40)
+2026-12-11T00:59:15,ana,False,spoofing (score=0.84)
+2026-12-11T00:59:30,ana,False,spoofing (score=0.51)
+2026-12-11T01:00:25,ana,enrolamiento,plantilla registrada
+2026-12-11T01:00:33,rocio,enrolamiento,plantilla registrada
+2026-12-11T01:00:42,rocio,False,spoofing (score=0.60)
+2026-12-11T01:00:47,rocio,False,spoofing (score=0.54)
+2026-12-11T01:00:53,rocio,False,spoofing (score=0.62)
+2026-12-11T01:01:05,rocio,enrolamiento,plantilla registrada
+2026-12-11T09:03:46,Rocio,enrolamiento,plantilla registrada
+2026-12-11T09:10:30,Rocio,enrolamiento,plantilla registrada
+2026-12-11T09:21:28,Rocio,enrolamiento,plantilla registrada
+2026-12-11T09:22:03,Rocio,True,distancia=0.237 umbral=0.300
+2026-12-11T09:22:27,Rocio,False,"fall� prueba de vida activa (pidi� 1, detect� 0)"
+2026-12-11T09:40:45,rocio,False,"fall� prueba de vida activa (pidi� 3, detect� 0)"
+2026-12-11T09:41:03,rocio,False,spoofing (score=1.00)
+2026-12-11T09:41:21,rocio,False,spoofing (score=0.70)
+2026-12-11T09:51:23,ana,enrolamiento,plantilla registrada
+2026-12-11T09:51:28,ana,False,spoofing (score=0.80)
+2026-12-11T09:53:15,Rocio,True,distancia=0.124 umbral=0.300
+2026-12-11T09:56:51,Rocio,False,spoofing (score=0.99)
+2026-12-11T09:56:59,Rocio,False,spoofing (score=1.00)
+2026-12-11T09:57:04,Rocio,False,spoofing (score=1.00)
+2026-12-11T09:57:19,ana,False,spoofing (score=1.00)
+2026-12-11T09:57:24,ana,False,spoofing (score=1.00)
+2026-12-11T10:25:32,desconocido,False,"falló prueba de vida activa (pidió 2, detectó 4) [1:N]"
+2026-12-11T10:25:58,Rocio,enrolamiento,plantilla registrada
+2026-12-11T10:26:20,Rocio,False,"falló prueba de vida activa (pidió 2, detectó 5) [1:1]"
+2026-12-11T10:26:45,Rocio,False,"falló prueba de vida activa (pidió 2, detectó 1) [1:1]"
+2026-12-11T10:26:57,Rocio,False,"falló prueba de vida activa (pidió 2, detectó 3) [1:1]"
+2026-12-11T10:34:59,Rocio,enrolamiento,plantilla registrada
+2026-12-11T10:35:22,rocio,True,"vida OK (pidió 2, detectó 2) | identidad confirmada: rocio (distancia=0.116 umbral=0.300) [1:N]"
+2026-12-11T10:36:13,desconocido,False,spoofing (score=1.00) [1:N]
+2026-12-11T10:36:18,desconocido,False,spoofing (score=1.00) [1:N]
+2026-12-11T10:36:39,desconocido,False,spoofing (score=1.00) [1:N]
+2026-12-11T10:42:04,rocio,True,"vida OK (pidió 3, detectó 3) | identidad confirmada: rocio (distancia=0.188 umbral=0.300) [1:N]"
+2026-12-11T10:42:23,desconocido,False,"falló prueba de vida activa (pidió 2, detectó 3) [1:N]"
+2026-12-11T10:42:54,desconocido,False,no coincide con ninguna plantilla (desconocido) [1:N]
+2026-12-11T10:43:31,desconocido,False,spoofing (score=1.00) [1:N]
+2026-12-11T14:08:57,desconocido,False,sin rostro detectable [1:N]
+2026-12-11T14:46:58,desconocido,False,"falló prueba de vida activa (pidió 2, detectó 3) [1:N]"
+2026-12-11T14:47:21,desconocido,False,spoofing (score=0.56) [1:N]
+2026-12-11T14:50:14,desconocido,False,no coincide con ninguna plantilla (desconocido) [1:N]
+2026-12-11T14:50:25,desconocido,False,spoofing (score=0.68) [1:N]
+2026-12-11T14:50:38,desconocido,False,spoofing (score=0.48) [1:N]
+2026-12-11T14:51:03,Rocio,False,"falló prueba de vida activa (pidió 2, detectó 3) [1:1]"
+2026-12-11T14:51:16,Rocio,False,"falló prueba de vida activa (pidió 2, detectó 3) [1:1]"
+2026-12-11T14:51:30,Rocio,enrolamiento,plantilla registrada
+2026-12-11T14:51:38,Rocio,False,spoofing (score=0.60) [1:1]
+2026-12-11T14:51:41,Rocio,False,spoofing (score=0.74) [1:1]
+2026-12-11T14:51:50,Rocio,False,"falló prueba de vida activa (pidió 1, detectó 2) [1:1]"
+2026-12-11T14:51:56,Rocio,False,spoofing (score=0.46) [1:1]
+2026-12-11T14:52:00,Rocio,False,spoofing (score=0.64) [1:1]
+2026-12-11T14:52:04,Rocio,False,spoofing (score=0.46) [1:1]
+2026-12-11T14:52:07,Rocio,False,spoofing (score=0.50) [1:1]
+2026-12-11T14:53:17,rocio,True,"vida OK (pidió 3, detectó 3) | identidad confirmada: rocio (distancia=0.047 umbral=0.300) [1:N]"
+2026-12-11T14:57:56,rocio,True,"vida OK (pidió 3, detectó 3) | identidad confirmada: rocio (distancia=0.066 umbral=0.300) [1:N]"
+2026-12-11T21:52:07,desconocido,False,spoofing (score=0.95) [1:N]
+2026-12-11T21:52:46,desconocido,False,identidad no coincide (distancia=0.327 umbral=0.300) [1:N]
+2026-12-11T21:53:24,rocio,True,"vida OK (pidió 2, detectó 2) | identidad confirmada: rocio (distancia=0.250 umbral=0.300) [1:N]"
+2026-12-11T23:04:02,desconocido,False,"falló prueba de vida activa (pidió 2, detectó 3) [1:N]"
+2026-12-11T23:04:36,desconocido,False,identidad no coincide (distancia=0.339 umbral=0.300) [1:N]
+2026-12-11T23:05:12,desconocido,False,identidad no coincide (distancia=0.378 umbral=0.300) [1:N]
+2026-12-11T23:05:46,desconocido,False,identidad no coincide (distancia=0.301 umbral=0.300) [1:N]
+2026-12-11T23:06:06,desconocido,False,"falló prueba de vida activa (pidió 3, detectó 4) [1:N]"
+2026-12-11T23:06:38,desconocido,False,identidad no coincide (distancia=0.316 umbral=0.300) [1:N]
+2026-12-11T23:07:12,desconocido,False,identidad no coincide (distancia=0.342 umbral=0.300) [1:N]
+2026-12-11T23:07:19,ana,enrolamiento,plantilla registrada
+2026-12-11T23:07:31,Rocio,enrolamiento,plantilla registrada
+2026-12-11T23:08:08,rocio,True,"vida OK (pidió 2, detectó 2) | identidad confirmada: rocio (distancia=0.185 umbral=0.300) [1:N]"
+2026-12-11T23:13:26,rocio,True,"vida OK (pidió 1, detectó 1) | identidad confirmada: rocio (distancia=0.063 umbral=0.300) [1:N]"

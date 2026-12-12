@@ -23,7 +23,7 @@ repositorio (`tests/unit/dataset`).
 | 2 | DeepFace y FaceNet usan los principios de las redes siamesas | 2 | [`Punto1_2_Siamesas_OneShot/`](Punto1_2_Siamesas_OneShot/) |
 | 3 | Verificación 1:1 vs. reconocimiento 1:N: qué pasos comparten y cuáles los diferencian | 4 | [`Punto3_Verificacion_vs_Reconocimiento/`](Punto3_Verificacion_vs_Reconocimiento/) |
 | 4 | MTCNN vs. YOLO; RetinaFace y MediaPipe como detectores de una pasada | 4 | `Punto4_...` *(la sube su autor/a)* |
-| 5 | ¿Sirve deepface contra identidad sintética y deepfakes en un acceso facial embebido? | 4 | `Punto5_...` *(la sube su autor/a)* |
+| 5 | ¿Sirve deepface contra identidad sintética y deepfakes en un acceso facial embebido? | 4 | [`Punto5_Deepface/`](Punto5_Deepface/) |
 | 6 | Informe de todos los ítems y URL del código fuente | 4 | este README + README de cada carpeta |
 
 ---
@@ -143,6 +143,8 @@ MediaPipe y YuNet no corrieron en este entorno: las versiones recientes de `medi
 `mp.solutions`, y la descarga del modelo de YuNet falló.
 
 ## Punto 5 · deepface contra identidad sintética y deepfakes
+
+📁 **Carpeta:** [`Punto5_Deepface/`](Punto5_Deepface/)
 
 **Pregunta:** ¿Podrá usarse deepface para resolver los problemas de identidad sintética y deepfakes en un
 sistema embebido de seguridad que usa rostros como llave de ingreso? Ejemplifique.
