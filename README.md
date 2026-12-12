@@ -19,8 +19,8 @@ repositorio (`tests/unit/dataset`).
 
 | Punto | Pregunta | Puntaje | Carpeta |
 |---|---|---|---|
-| 1 | Face verification, one-shot learning y redes siamesas: ¿están relacionados? | 2 | `Punto1_...` *(la sube su autor/a)* |
-| 2 | DeepFace y FaceNet usan los principios de las redes siamesas | 2 | `Punto2_...` *(la sube su autor/a)* |
+| 1 | Face verification, one-shot learning y redes siamesas: ¿están relacionados? | 2 | [`Punto1_2_Siamesas_OneShot/`](Punto1_2_Siamesas_OneShot/) |
+| 2 | DeepFace y FaceNet usan los principios de las redes siamesas | 2 | [`Punto1_2_Siamesas_OneShot/`](Punto1_2_Siamesas_OneShot/) |
 | 3 | Verificación 1:1 vs. reconocimiento 1:N: qué pasos comparten y cuáles los diferencian | 4 | [`Punto3_Verificacion_vs_Reconocimiento/`](Punto3_Verificacion_vs_Reconocimiento/) |
 | 4 | MTCNN vs. YOLO; RetinaFace y MediaPipe como detectores de una pasada | 4 | `Punto4_...` *(la sube su autor/a)* |
 | 5 | ¿Sirve deepface contra identidad sintética y deepfakes en un acceso facial embebido? | 4 | `Punto5_...` *(la sube su autor/a)* |
