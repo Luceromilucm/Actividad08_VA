@@ -30,48 +30,59 @@ repositorio (`tests/unit/dataset`).
 
 ## Punto 1 · Face verification, one-shot learning y redes siamesas
 
+📁 **Carpeta:** [`Punto1_2_Siamesas_OneShot/`](Punto1_2_Siamesas_OneShot/)
+
 **Pregunta:** ¿Están relacionados? Explique cómo y ejemplifique.
 
-**Respuesta.** Sí: son el **problema**, la **restricción** y la **solución**.
+**Respuesta.** Sí: son la **tarea**, la **restricción** y la **solución**.
 
-- **Face verification** es el problema: decidir si dos fotos son de la misma persona (*¿eres X?*).
-- **One-shot learning** es la restricción: en la práctica solo hay **una foto** por persona (la del DNI o la
-  del registro), así que no se puede entrenar un clasificador con muchas fotos por clase. Además, cada
-  persona nueva obligaría a reentrenar.
-- **La red siamesa** es la solución: en vez de clasificar, aprende una **función de similitud**. Dos ramas
-  con los **mismos pesos** convierten cada foto en un embedding y se compara la distancia entre los dos
-  vectores. Para registrar a alguien nuevo basta guardar el embedding de su única foto, **sin reentrenar**.
+- **Face verification** es la tarea: decidir si dos fotos son de la misma persona (*¿eres quien dices ser?*), una comparación 1:1.
+- **One-shot learning** es la restricción: en la práctica solo hay **una foto** por persona (la del registro),
+  así que no se puede entrenar un clasificador con muchas fotos por clase. Además, cada persona nueva
+  obligaría a reentrenar.
+- **La red siamesa** es la solución: en vez de clasificar, aprende a **comparar**. Dos ramas con los
+  **mismos pesos** convierten cada foto en un embedding y se mide la distancia
+  d = ‖f(x₁) − f(x₂)‖². Si d < τ es la misma persona. Para registrar a alguien nuevo basta guardar el
+  embedding de su única foto, **sin reentrenar**.
 
-**Ejemplo y resultados** (Facenet512, distancia coseno):
+**Ejemplo y resultados** (`demo_siamesa.py`: red entrenada con 500 personas sintéticas; verifica a dos
+personas que nunca vio, registradas con **una sola foto**, umbral τ = 1,0):
 
-- Sobre 300 pares del dataset, la distancia media fue **0.188** para la misma persona y **0.909** para
-  personas distintas. Con umbral 0.4 se clasificaron bien los **300 de 300** pares.
-- One-shot: se registraron 9 personas con **1 foto cada una** y se identificaron **16 de 16** fotos nuevas.
+| Dice ser | Persona real | d² | Decisión |
+|---|---|---|---|
+| Ana | Ana | 0,201 | Acepta |
+| Ana | Luis | 1,659 | Rechaza |
+| Luis | Luis | 0,167 | Acepta |
 
 ## Punto 2 · DeepFace y FaceNet como redes siamesas
+
+📁 **Carpeta:** [`Punto1_2_Siamesas_OneShot/`](Punto1_2_Siamesas_OneShot/)
 
 **Pregunta:** Demuestre que «DeepFace y FaceNet son arquitecturas que utilizan los principios de las redes
 siamesas». Ejemplifique.
 
 **Respuesta.** Una red siamesa se define por cuatro principios, y ambos modelos los cumplen:
 
-1. **Pesos compartidos:** la misma red procesa las dos imágenes.
-2. **Salida = embedding**, no una clase.
-3. **Decisión por distancia** entre embeddings, con un umbral.
-4. **Entrenamiento métrico:** DeepFace (Facebook, 2014) usa una red siamesa con distancia χ² o L1 ponderada
-   para verificación. FaceNet (Google, 2015) usa *triplet loss* (ancla, positivo, negativo), que es una
-   extensión de la siamesa a tres ramas con los mismos pesos.
+| Principio | DeepFace (Taigman et al., 2014) | FaceNet (Schroff et al., 2015) |
+|---|---|---|
+| P1. Pesos compartidos | La red se replica para las dos imágenes | La misma red procesa ancla, positivo y negativo |
+| P2. Embedding | Vector de 4096 valores | Vector de 128 valores, norma 1 |
+| P3. Decisión por distancia | Σ αᵢ·\|f₁ − f₂\| y neurona logística | Distancia euclidiana al cuadrado con umbral |
+| P4. Entrenamiento | Pares (etapa siamesa) | Tripletas (*triplet loss*, α = 0,2) |
+
+La diferencia es de grado: en DeepFace la parte siamesa es una etapa añadida sobre un clasificador
+(97,35 % en LFW); FaceNet es siamesa de principio a fin y nunca usa softmax (99,63 % en LFW).
 
 **Ejemplo y resultados:**
 
-| Modelo | Pesos compartidos | Embedding | Ancla vs. positivo | Ancla vs. negativo | Triplet loss |
-|---|---|---|---|---|---|
-| Facenet | ✅ (22.8 M parámetros) | 128-D | d = 0.217 → misma | d = 0.951 → distinta | 0.000 |
-| Facenet512 | ✅ (23.5 M parámetros) | 512-D | d = 0.266 → misma | d = 1.005 → distinta | 0.000 |
-| DeepFace | — | 4096-D | — | — | — |
-
-DeepFace no se pudo ejecutar en este entorno: usa capas `LocallyConnected2D`, que TensorFlow retiró después
-de la versión 2.12. La demostración para DeepFace se hace desde su arquitectura y su artículo.
+- **`demo_siamesa.py`** implementa FaceNet a pequeña escala en PyTorch: una sola red `f` para ancla,
+  positivo y negativo, entrenada con *triplet loss* (500 personas, 400 pasos, lotes de 128). La pérdida
+  media bajó de 0,319 a 0,002. Con **1000 personas nunca vistas**, los aciertos subieron de **56,6 %**
+  (sin entrenar) a **92,5 %** (rechaza al 1,7 % de los legítimos y deja pasar al 13,3 % de los impostores).
+  `tripletas.png` muestra una tripleta antes, durante y después del entrenamiento.
+- **`demo_webcam.py`** hace la verificación one-shot con caras reales desde la cámara web: YuNet detecta y
+  alinea, SFace da un embedding de 128 valores y se aplica el umbral oficial de SFace (coseno 0,363,
+  d² = 1,274). La misma red se aplica a las dos imágenes: ese es el uso siamés.
 
 ## Punto 3 · Verificación 1:1 vs. reconocimiento 1:N
 
