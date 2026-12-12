@@ -1,0 +1,11 @@
+Pasos compartidos (detectar+alinear+embedding): 2022.1 ms por imagen (mediana)
+N=        1  comparación=    0.003 ms   total=   2022.1 ms
+N=       10  comparación=    0.003 ms   total=   2022.1 ms
+N=      100  comparación=    0.004 ms   total=   2022.1 ms
+N=    1,000  comparación=    0.032 ms   total=   2022.1 ms
+N=   10,000  comparación=    0.750 ms   total=   2022.9 ms
+N=  100,000  comparación=   13.494 ms   total=   2035.6 ms
+N=1,000,000  comparación=  170.550 ms   total=   2192.7 ms
+DeepFace.find 1ra llamada (crea índice): 134.69 s
+DeepFace.find 2da llamada (índice en caché): 1.79 s
+DeepFace.verify (2 imágenes): 3.60 s

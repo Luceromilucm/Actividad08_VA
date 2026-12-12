@@ -1,0 +1,9 @@
+deepface>=0.0.95
+tf-keras
+retina-face
+mtcnn
+opencv-python
+numpy
+pandas
+matplotlib
+streamlit>=1.30
